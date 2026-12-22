@@ -10,10 +10,17 @@ use Illuminate\View\View;
 
 class PermintaanController extends Controller
 {
-    public function index(): View
+    /**
+     * Admin melihat semua permintaan; pemohon hanya miliknya sendiri.
+     */
+    public function index(Request $request): View
     {
-        // TODO starter: semua akun melihat semua permintaan.
-        $permintaans = Permintaan::with(['user', 'ruang'])->orderBy('id')->get();
+        $user = $request->user();
+
+        $permintaans = ($user->isAdmin() ? Permintaan::query() : $user->permintaans())
+            ->with(['user', 'ruang'])
+            ->orderBy('id')
+            ->get();
 
         return view('permintaan.index', compact('permintaans'));
     }
@@ -38,6 +45,17 @@ class PermintaanController extends Controller
         $permintaan->load(['user', 'ruang']);
 
         return view('permintaan.show', compact('permintaan'));
+    }
+
+    /**
+     * Pemohon membatalkan permintaannya yang masih menunggu (dibatasi PermintaanPolicy::batal).
+     */
+    public function destroy(Permintaan $permintaan): RedirectResponse
+    {
+        $kode = $permintaan->kode;
+        $permintaan->delete();
+
+        return redirect()->route('permintaan.index')->with('pesan', "Permintaan {$kode} dibatalkan.");
     }
 
     public function putuskan(Request $request, Permintaan $permintaan): RedirectResponse
