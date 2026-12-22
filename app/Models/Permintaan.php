@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['kode', 'user_id', 'ruang_id', 'catatan', 'status', 'catatan_admin'])]
+#[Fillable(['kode', 'ruang_id', 'catatan', 'status', 'catatan_admin'])]
 class Permintaan extends Model
 {
     /** @use HasFactory<PermintaanFactory> */

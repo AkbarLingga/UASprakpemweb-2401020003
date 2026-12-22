@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\PutuskanPermintaanRequest;
+use App\Http\Requests\StorePermintaanRequest;
 use App\Models\Permintaan;
 use App\Models\Ruang;
 use Illuminate\Http\RedirectResponse;
@@ -32,12 +34,20 @@ class PermintaanController extends Controller
         return view('permintaan.create', compact('ruangs'));
     }
 
-    public function store(Request $request): RedirectResponse
+    /**
+     * user_id diambil dari akun yang login dan status awal ditetapkan server,
+     * sehingga nilai user_id/status yang dikirim lewat form diabaikan.
+     */
+    public function store(StorePermintaanRequest $request): RedirectResponse
     {
-        // TODO starter: belum ada validasi; data diambil langsung dari form.
-        Permintaan::create($request->all() + ['kode' => Permintaan::buatKodeBaru()]);
+        $permintaan = $request->user()->permintaans()->create([
+            ...$request->validated(),
+            'kode' => Permintaan::buatKodeBaru(),
+            'status' => Permintaan::STATUS_MENUNGGU,
+        ]);
 
-        return redirect()->route('permintaan.index');
+        return redirect()->route('permintaan.index')
+            ->with('pesan', "Permintaan {$permintaan->kode} tersimpan dengan status menunggu.");
     }
 
     public function show(Permintaan $permintaan): View
@@ -58,10 +68,14 @@ class PermintaanController extends Controller
         return redirect()->route('permintaan.index')->with('pesan', "Permintaan {$kode} dibatalkan.");
     }
 
-    public function putuskan(Request $request, Permintaan $permintaan): RedirectResponse
+    /**
+     * Admin menyetujui atau menolak permintaan yang masih menunggu (dibatasi PermintaanPolicy::putuskan).
+     */
+    public function putuskan(PutuskanPermintaanRequest $request, Permintaan $permintaan): RedirectResponse
     {
-        $permintaan->update($request->only('status', 'catatan_admin'));
+        $permintaan->update($request->validated());
 
-        return redirect()->route('permintaan.show', $permintaan);
+        return redirect()->route('permintaan.show', $permintaan)
+            ->with('pesan', "Permintaan {$permintaan->kode} {$permintaan->status}.");
     }
 }
