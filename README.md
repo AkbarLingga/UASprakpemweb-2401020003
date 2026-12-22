@@ -9,8 +9,8 @@ Pemohon mengajukan penggunaan ruang; admin fasilitas menyetujui atau menolak per
 ## Cara menjalankan secara lokal
 
 1. Buat dua database kosong di pgAdmin:
-   - `uas_web_2401020003` (aplikasi)
-   - `uas_web_2401020003_testing` (khusus pengujian, dikosongkan setiap tes berjalan)
+   - `UASprakpemweb-2401020003` (aplikasi)
+   - `UASprakpemweb-2401020003-test` (khusus pengujian, dikosongkan setiap tes berjalan)
 2. Pasang dependensi dan siapkan `.env`:
    ```sh
    composer install
