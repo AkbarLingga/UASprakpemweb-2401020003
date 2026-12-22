@@ -20,8 +20,9 @@ class PermintaanSeeder extends Seeder
         ];
 
         foreach ($data as $baris) {
-            Permintaan::updateOrCreate(['kode' => $baris['kode']], [
-                'user_id' => User::where('email', $baris['email'])->value('id'),
+            $pemohon = User::where('email', $baris['email'])->firstOrFail();
+
+            $pemohon->permintaans()->updateOrCreate(['kode' => $baris['kode']], [
                 'ruang_id' => Ruang::where('kode', $baris['ruang'])->value('id'),
                 'catatan' => $baris['catatan'],
                 'status' => Permintaan::STATUS_MENUNGGU,
