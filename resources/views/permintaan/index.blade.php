@@ -11,7 +11,7 @@
 <tr>
 <td>{{ $permintaan->kode }}</td>
 <td>{{ $permintaan->user->name }}</td>
-<td>{{ $permintaan->ruang_id }}</td>
+<td>{{ $permintaan->ruang->kode }} - {{ $permintaan->ruang->nama }}</td>
 <td>{{ $permintaan->status }}</td>
 <td><a href="{{ route('permintaan.show', $permintaan) }}">Detail</a></td>
 </tr>

@@ -13,7 +13,7 @@ class PermintaanController extends Controller
     public function index(): View
     {
         // TODO starter: semua akun melihat semua permintaan.
-        $permintaans = Permintaan::with('user')->orderBy('id')->get();
+        $permintaans = Permintaan::with(['user', 'ruang'])->orderBy('id')->get();
 
         return view('permintaan.index', compact('permintaans'));
     }
@@ -35,6 +35,8 @@ class PermintaanController extends Controller
 
     public function show(Permintaan $permintaan): View
     {
+        $permintaan->load(['user', 'ruang']);
+
         return view('permintaan.show', compact('permintaan'));
     }
 

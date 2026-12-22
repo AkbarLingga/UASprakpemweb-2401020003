@@ -5,7 +5,7 @@
 @section('isi')
 <h1>Detail Permintaan {{ $permintaan->kode }}</h1>
 <p>Pemohon: {{ $permintaan->user->name }}</p>
-<p>Ruang: {{ $permintaan->ruang_id }}</p>
+<p>Ruang: {{ $permintaan->ruang->kode }} - {{ $permintaan->ruang->nama }}</p>
 <p>Status: {{ $permintaan->status }}</p>
 <p>Catatan: {!! $permintaan->catatan !!}</p>
 <p>Catatan admin: {!! $permintaan->catatan_admin !!}</p>

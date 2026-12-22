@@ -32,10 +32,35 @@ class Permintaan extends Model
     }
 
     /**
+     * URL detail memakai kode, misalnya /permintaan/RS01.
+     */
+    public function getRouteKeyName(): string
+    {
+        return 'kode';
+    }
+
+    public function masihMenunggu(): bool
+    {
+        return $this->status === self::STATUS_MENUNGGU;
+    }
+
+    /**
+     * Pemohon yang mengajukan permintaan.
+     *
      * @return BelongsTo<User, $this>
      */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    /**
+     * Ruang yang diajukan.
+     *
+     * @return BelongsTo<Ruang, $this>
+     */
+    public function ruang(): BelongsTo
+    {
+        return $this->belongsTo(Ruang::class);
     }
 }
